@@ -7,7 +7,7 @@ from agenda import buscar_horario_disponible
 from pagos.pagosMP import crear_link_pago
 
 TOOLS = [
-    {
+    { # TOOL 1
         "name": "consultar_disponibilidad",
         "description": (
             "Busca el primer horario libre para una visita de diagnóstico a partir de una fecha. "
@@ -26,7 +26,7 @@ TOOLS = [
             "required": [],
         },
     },
-    {
+    { # TOOL 2
         "name": "consultar_citas_cliente",
         "description": (
             "Consulta las visitas, servicios y cotizaciones activas del cliente con el que estás hablando. "
@@ -35,7 +35,7 @@ TOOLS = [
         ),
         "input_schema": {"type": "object", "properties": {}, "required": []},
     },
-    {
+    { # TOOL 3
         "name": "agendar_visita",
         "description": (
             "Registra una visita de diagnóstico y devuelve el link de pago. "
@@ -75,7 +75,7 @@ def _leer_fecha(texto):
     except (TypeError, ValueError):
         return None
 
-
+# FUNCION PARA 1° TOOL
 def consultar_disponibilidad(db, fecha_desde=None):
     manana = _hoy() + timedelta(days=1)
     desde = _leer_fecha(fecha_desde) if fecha_desde else manana
@@ -95,7 +95,7 @@ def consultar_disponibilidad(db, fecha_desde=None):
         "hora": hora,
     }
 
-
+# FUNCION PARA 2° TOOL
 def consultar_citas_cliente(db, numero):
     hoy = _hoy()
 
@@ -142,7 +142,7 @@ def consultar_citas_cliente(db, numero):
         ],
     }
 
-
+# FUNCION PARA 3° TOOL
 def agendar_visita(db, numero, nombre, direccion, descripcion, fecha, hora):
     # 1. Validar formato
     fecha_visita = _leer_fecha(fecha)
@@ -214,9 +214,9 @@ def agendar_visita(db, numero, nombre, direccion, descripcion, fecha, hora):
         "nota": "El link expira dos horas antes de la visita.",
     }
 
-
+# EJECUTA LA HERRAMIENTA SOLICITADA
 def ejecutar_tool(nombre, args, numero, db):
-    # Ejecuta la herramienta pedida y SIEMPRE devuelve un diccionario
+    # siempre devuelve un diccionario
     print(f"TOOL -> {nombre} {args}")
     try:
         if nombre == "consultar_disponibilidad":
