@@ -7,6 +7,8 @@ from canales.envio import enviar_whatsapp
 from datetime import datetime, timedelta
 from agente.motor import correr_agente
 
+# PROCESADOR DE COMANDOS EN CADA MENSAJE
+
 async def procesar_mensaje(numero: str, Body: str, db) -> str:
     if not DEBUG:
         if not verificar_limite(db, numero):

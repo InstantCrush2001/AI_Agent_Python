@@ -1,8 +1,4 @@
-"""Arma el system prompt del agente a partir de prompt.md.
-
-El texto vive en prompt.md; aquí solo se insertan los datos que cambian.
-Ojo: si escribes llaves { } literales en prompt.md, duplícalas: {{ }}.
-"""
+# ARMA EL SYSTEM PROMPT A PARTIR DE prompt.md.
 
 from datetime import datetime
 from pathlib import Path
