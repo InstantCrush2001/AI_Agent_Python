@@ -1,3 +1,5 @@
+# CONTROL DE LÍMITE DE MENSAJES POR CLIENTE
+
 from config import MEXICO_TZ, MAX_MENSAJES, VENTANA_MINUTOS
 from datetime import datetime
 from database import RateLimiter

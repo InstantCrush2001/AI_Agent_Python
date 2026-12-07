@@ -1,3 +1,5 @@
+# VARIABLES DE ENTORNO Y CONSTANTES DEL PROYECTO
+
 import os
 from zoneinfo import ZoneInfo
 from dotenv import load_dotenv

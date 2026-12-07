@@ -1,3 +1,5 @@
+# MODELOS Y CONEXIÓN A BASE DE DATOS
+
 import os
 from sqlalchemy import create_engine, Column, String, Float, Text, DateTime, Date, Time, Integer, ForeignKey
 from sqlalchemy.ext.declarative import declarative_base

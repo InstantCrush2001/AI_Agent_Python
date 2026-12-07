@@ -1,3 +1,5 @@
+# SCRIPT PRINCIPAL DE AGENTE IA: ARRANQUE DE SERVER Y REGISTRO DE RUTAS
+
 from fastapi import FastAPI
 from pydantic import BaseModel
 from database import SessionLocal, Cotizacion, crear_tablas
@@ -19,7 +21,7 @@ class CotizacionInput(BaseModel):
     tiempo_servicio: int
     visita_id: int
 
-
+# ENDPOINT POST PARA CREAR COTIZACIONES
 @app.post("/cotizaciones")
 async def crear_cotizacion(data: CotizacionInput):
     db = SessionLocal()

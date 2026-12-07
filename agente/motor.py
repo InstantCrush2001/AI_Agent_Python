@@ -1,3 +1,5 @@
+# CICLO DEL AGENTE CON CLAUDE Y HERRAMIENTAS
+
 import json
 from datetime import datetime
 from anthropic import Anthropic

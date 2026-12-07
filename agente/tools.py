@@ -1,3 +1,5 @@
+# HERRAMIENTAS DE AGENTE: DISPONIBILIDAD, CITAS Y AGENDADO
+
 from datetime import datetime, timedelta
 from config import MEXICO_TZ, DEBUG, PRECIO_VISITA, DIAS, MESES
 from database import Visitas, CitaServicio, Cotizacion
@@ -214,7 +216,7 @@ def agendar_visita(db, numero, nombre, direccion, descripcion, fecha, hora):
 
 
 def ejecutar_tool(nombre, args, numero, db):
-    """Ejecuta la herramienta pedida y SIEMPRE devuelve un diccionario."""
+    # Ejecuta la herramienta pedida y SIEMPRE devuelve un diccionario
     print(f"TOOL -> {nombre} {args}")
     try:
         if nombre == "consultar_disponibilidad":
